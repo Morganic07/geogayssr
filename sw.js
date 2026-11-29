@@ -1,4 +1,4 @@
-const VERSION = '187704530298';
+const VERSION = 'eccd3b5fc900';
 const CACHE = `geogayssr-${VERSION}`;
 
 const RESSOURCES = [
@@ -21,7 +21,6 @@ const RESSOURCES = [
   'js/geo.js',
   'js/main.js',
   'js/maj.js',
-  'js/messages.js',
   'js/partie.js',
   'js/saisie.js',
   'js/stockage.js',

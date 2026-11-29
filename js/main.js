@@ -4,7 +4,6 @@ import { creerAffichageDrapeau } from './drapeau.js';
 import { indiceEcart } from './geo.js';
 import { creerResolveur } from './saisie.js';
 import { creerPartie } from './partie.js';
-import { messagePourScore } from './messages.js';
 import { activerHorsLigne } from './maj.js';
 import {
   chargerProgression, enregistrerScore, enregistrerEchec, oublierEchec,
@@ -667,7 +666,6 @@ function terminerPartie() {
     blocBilan(`${s.premierCoup} / ${s.total}`, 'du premier coup'),
   );
   if (s.rattrapage) bilan.append(blocBilan(String(s.rattrapage), 'au rattrapage'));
-  $('#message-final').textContent = messagePourScore(pourcentage);
 
   if (manche.estRevision) {
     for (const id of partie.entitesTrouvees()) oublierEchec(cleEchec(manche.mode, id));

@@ -592,13 +592,6 @@ input::placeholder {
   letter-spacing: 0.09em;
 }
 
-.message-fin {
-  max-width: 34rem;
-  color: var(--texte);
-  font-size: 1.02rem;
-  font-weight: 600;
-}
-
 .liste-rates {
   display: flex;
   flex-wrap: wrap;

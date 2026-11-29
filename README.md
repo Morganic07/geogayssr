@@ -201,7 +201,6 @@ js/
  partie.js       Séquencement des questions, rattrapage, score. Ne sait rien de la carte.
  saisie.js       Normalisation, distance d'édition, résolution d'un texte vers un pays.
  stockage.js      Meilleurs scores et pays ratés dans localStorage.
- messages.js      Les textes de fin de partie, par palier de score.
  forme.js        Dessine une silhouette isolée, cadrée sur elle-même. Ne sait rien du jeu.
  drapeau.js       Affiche un drapeau et son état. Ne sait rien du jeu.
  geo.js         Distance et direction entre deux points du globe. Aucune dépendance.
