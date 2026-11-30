@@ -7,7 +7,7 @@ function melanger(tableau) {
   return t;
 }
 
-export function creerPartie({ entites, mode = 'clic', politique = 'une-chance', longueur = null, zone = null }) {
+export function creerPartie({ entites, mode = 'clic', politique = 'une-chance', longueur = null, zones = null }) {
   if (!Array.isArray(entites) || entites.length === 0) {
     throw new Error('creerPartie : aucune entité fournie');
   }
@@ -18,9 +18,14 @@ export function creerPartie({ entites, mode = 'clic', politique = 'une-chance', 
     throw new Error(`creerPartie : politique inconnue « ${politique} »`);
   }
 
-  const candidates = zone ? entites.filter((e) => e.continent === zone) : entites.slice();
+  if (zones !== null && !Array.isArray(zones)) {
+    throw new Error('creerPartie : zones doit être une liste de continents, ou null');
+  }
+  // Une liste vide vaut le monde entier, comme null.
+  const filtre = zones && zones.length > 0 ? new Set(zones) : null;
+  const candidates = filtre ? entites.filter((e) => filtre.has(e.continent)) : entites.slice();
   if (candidates.length === 0) {
-    throw new Error(`creerPartie : aucune entité dans la zone « ${zone} »`);
+    throw new Error(`creerPartie : aucune entité dans la zone « ${[...filtre].join(' + ')} »`);
   }
 
   const voulu = longueur && longueur > 0 ? Math.min(longueur, candidates.length) : candidates.length;

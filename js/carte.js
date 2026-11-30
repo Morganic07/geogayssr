@@ -380,11 +380,12 @@ export function creerCarte(elementSvg, donnees, jouables = null) {
     else cadrerSur(cadreZone[0], cadreZone[1], cadreZone[2], cadreZone[3], true);
   }
 
-  function filtrerContinent(nom) {
-    const tout = nom === null || nom === undefined;
+  function filtrerContinents(noms) {
+    const tout = !noms || noms.length === 0;
+    const retenus = new Set(noms || []);
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const fiche of fiches.values()) {
-      const actif = tout || fiche.entite.continent === nom;
+      const actif = tout || retenus.has(fiche.entite.continent);
       poserActivite(fiche, actif);
       if (!actif) continue;
       const z = fiche.entite.zone;
@@ -660,7 +661,7 @@ export function creerCarte(elementSvg, donnees, jouables = null) {
     reinitialiserVue: reinitialiserVue,
     memoriserVue: memoriserVue,
     restaurerVue: restaurerVue,
-    filtrerContinent: filtrerContinent,
+    filtrerContinents: filtrerContinents,
     recadrerSurZone: recadrerSurZone,
     surClicEntite: function (rappel) { rappelClic = rappel; },
     detruire: detruire

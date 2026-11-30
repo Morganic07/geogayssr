@@ -182,7 +182,8 @@ input {
 }
 
 
-label:has(input[type="radio"]) {
+label:has(input[type="radio"]),
+label:has(input[type="checkbox"]) {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -199,7 +200,8 @@ label:has(input[type="radio"]) {
   transition: background-color var(--duree) ease-out, border-color var(--duree) ease-out;
 }
 
-label > input[type="radio"] {
+label > input[type="radio"],
+label > input[type="checkbox"] {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -223,7 +225,6 @@ label:has(input:checked) {
 }
 
 button,
-select,
 input[type="text"],
 input[type="number"] {
   min-height: var(--cible);
@@ -235,10 +236,6 @@ input[type="number"] {
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-}
-
-select {
-  max-width: 100%;
 }
 
 button {
@@ -794,6 +791,7 @@ input::placeholder {
   .pastille,
   .barre .progression::after,
   label:has(input[type="radio"]),
+  label:has(input[type="checkbox"]),
   .section-erreurs summary::after,
   button {
     transition: none;

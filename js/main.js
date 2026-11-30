@@ -197,19 +197,28 @@ function lireOptions() {
     mode: radio('mode'),
     perimetre: radio('perimetre'),
     politique: radio('politique'),
-    zone: $('#choix-zone').value || null,
+    zones: zonesCochees(),
     longueur: radio('longueur') === 'nombre' ? nombreDemande() : null,
   };
 }
 
+// Continents cochés, dans l'ordre de CONTINENTS ; null quand rien n'est coché,
+// c'est-à-dire le monde entier.
+function zonesCochees() {
+  const cochees = [...document.querySelectorAll('#choix-zones input[name="zone"]:checked')]
+    .map((champ) => champ.value)
+    .filter((valeur) => valeur !== '');
+  return cochees.length > 0 ? cochees : null;
+}
+
 function rafraichirMaxPays() {
-  const { perimetre, zone, mode } = lireOptions();
+  const { perimetre, zones, mode } = lireOptions();
   const donnees = vuesPerimetre.get(perimetre);
   const champ = $('#nombre-pays');
   if (!donnees) return;
   const disponibles = entitesJouables(donnees, mode);
-  const total = zone
-    ? disponibles.filter((e) => e.continent === zone).length
+  const total = zones
+    ? disponibles.filter((e) => zones.includes(e.continent)).length
     : disponibles.length;
   champ.max = String(total);
   champ.title = `Entre 1 et ${total}`;
@@ -241,13 +250,27 @@ function rafraichirChampNombre() {
 }
 
 function cleScore(o) {
-  return `${o.mode}|${o.perimetre}|${o.zone || 'monde'}|${o.longueur || 'tout'}`;
+  // Un seul continent donne la même clé qu'avant l'union de zones : les meilleurs
+  // scores déjà enregistrés restent valables.
+  const zones = o.zones ? o.zones.join('+') : 'monde';
+  return `${o.mode}|${o.perimetre}|${zones}|${o.longueur || 'tout'}`;
+}
+
+function caseZone(valeur, libelle, cochee) {
+  const etiquette = document.createElement('label');
+  const champ = document.createElement('input');
+  champ.type = 'checkbox';
+  champ.name = 'zone';
+  champ.value = valeur;
+  champ.checked = cochee;
+  etiquette.append(champ, ` ${libelle}`);
+  return etiquette;
 }
 
 async function rafraichirZones() {
   const { perimetre } = lireOptions();
-  const select = $('#choix-zone');
-  const choixActuel = select.value;
+  const conteneur = $('#choix-zones');
+  const choixActuel = zonesCochees() || [];
   let donnees;
   try {
     donnees = await chargerPerimetre(perimetre);
@@ -255,16 +278,14 @@ async function rafraichirZones() {
     signalerErreur(e);
     return;
   }
-  const presents = [...new Set(entitesJouables(donnees, lireOptions().mode).map((e) => e.continent))];
-  select.innerHTML = '<option value="">Monde entier</option>';
+  const presents = new Set(entitesJouables(donnees, lireOptions().mode).map((e) => e.continent));
+  const conserves = choixActuel.filter((cle) => presents.has(cle));
+  conteneur.textContent = '';
+  conteneur.append(caseZone('', 'Monde entier', conserves.length === 0));
   for (const [cle, libelle] of Object.entries(CONTINENTS)) {
-    if (!presents.includes(cle)) continue;
-    const option = document.createElement('option');
-    option.value = cle;
-    option.textContent = libelle;
-    select.append(option);
+    if (!presents.has(cle)) continue;
+    conteneur.append(caseZone(cle, libelle, conserves.includes(cle)));
   }
-  select.value = presents.includes(choixActuel) ? choixActuel : '';
   rafraichirMaxPays();
   rafraichirMeilleurScore();
   rafraichirBoutonErreurs();
@@ -466,8 +487,8 @@ async function demarrerPartie(options, entitesImposees = null) {
   basculerSvg($('#silhouette'), estForme);
   basculerSvg($('#drapeau'), estDrapeau);
 
-  const zone = entitesImposees ? null : options.zone;
-  if (carte) carte.filtrerContinent(zone);
+  const zones = entitesImposees ? null : options.zones;
+  if (carte) carte.filtrerContinents(zones);
 
   const entites = entitesImposees
     ? disponibles.filter((e) => entitesImposees.includes(e.id))
@@ -484,11 +505,11 @@ async function demarrerPartie(options, entitesImposees = null) {
     mode: options.mode,
     politique: options.politique,
     longueur: entitesImposees ? null : options.longueur,
-    zone,
+    zones,
   });
   partie.demarrer();
   manche = {
-    zone,
+    zones,
     mode: options.mode,
     estRevision: entitesImposees !== null,
     cle: entitesImposees ? `revision|${options.mode}|${options.perimetre}` : cleScore(options),
@@ -782,29 +803,11 @@ $('#bouton-quitter').addEventListener('click', () => {
 });
 
 
-const CHAMPS_THEME = 'input[name="theme"], input[name="theme-jeu"]';
-
-function synchroniserTheme(nom) {
-  for (const champ of document.querySelectorAll(CHAMPS_THEME)) {
-    champ.checked = champ.value === nom;
-  }
-}
-
-function appliquerTheme(nom) {
-  if (typeof window.appliquerFeuilleTheme !== 'function') return;
-  if (!window.appliquerFeuilleTheme(nom)) return;
-  synchroniserTheme(nom);
-  try {
-    localStorage.setItem('geogayssr.theme', nom);
-  } catch (e) {
-  }
-}
-
-synchroniserTheme(window.THEME_ACTIF || 'sombre');
-for (const champ of document.querySelectorAll(CHAMPS_THEME)) {
-  champ.addEventListener('change', () => {
-    if (champ.checked) appliquerTheme(champ.value);
-  });
+// Le choix de thème n'existe plus : on efface celui qu'un ancien réglage a pu laisser.
+try {
+  localStorage.removeItem('geogayssr.theme');
+} catch (e) {
+  // stockage indisponible : rien à effacer
 }
 
 for (const champ of document.querySelectorAll('input[name="perimetre"]')) {
@@ -830,7 +833,18 @@ $('#nombre-pays').addEventListener('change', () => {
   rafraichirMeilleurScore();
 });
 
-$('#choix-zone').addEventListener('change', () => {
+// « Monde entier » et les continents s'excluent : cocher l'un décoche les autres,
+// et tout décocher revient au monde entier.
+$('#choix-zones').addEventListener('change', (ev) => {
+  const champ = ev.target;
+  if (!champ.matches('input[name="zone"]')) return;
+  const cases = [...document.querySelectorAll('#choix-zones input[name="zone"]')];
+  const monde = cases.find((c) => c.value === '');
+  if (champ === monde) {
+    for (const c of cases) c.checked = c === monde;
+  } else {
+    monde.checked = !cases.some((c) => c !== monde && c.checked);
+  }
   rafraichirMaxPays();
   rafraichirMeilleurScore();
 });

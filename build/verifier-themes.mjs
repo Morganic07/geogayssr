@@ -37,7 +37,7 @@ constate(REQUIS.length > 0, `${REQUIS.length} variables à fournir par chaque th
 
 
 const themes = readdirSync(DOSSIER).filter((f) => f.startsWith('theme-') && f.endsWith('.css'));
-constate(themes.length >= 2, `${themes.length} feuilles de thème trouvées`);
+constate(themes.length >= 1, `${themes.length} feuille(s) de thème trouvée(s)`);
 
 for (const fichier of themes) {
   console.log(`\n=== ${fichier} ===`);

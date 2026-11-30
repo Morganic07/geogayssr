@@ -1,11 +1,10 @@
-const VERSION = 'eccd3b5fc900';
+const VERSION = 'c205b4808043';
 const CACHE = `geogayssr-${VERSION}`;
 
 const RESSOURCES = [
   './',
   'css/base.css',
   'css/theme-sombre.css',
-  'css/theme-sorbet.css',
   'data/alias.json',
   'data/carte-onu.json',
   'data/carte-subunits.json',

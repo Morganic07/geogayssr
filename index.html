@@ -13,27 +13,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/theme-sombre.css">
-<link rel="stylesheet" href="css/theme-sorbet.css" data-theme="sorbet">
-<script>
-  window.THEMES = ['sombre', 'sorbet'];
-  window.appliquerFeuilleTheme = function (nom) {
-    if (window.THEMES.indexOf(nom) < 0) return false;
-    var feuilles = document.querySelectorAll('link[data-theme]');
-    for (var i = 0; i < feuilles.length; i++) {
-      feuilles[i].disabled = feuilles[i].getAttribute('data-theme') !== nom;
-    }
-    return true;
-  };
-  (function () {
-    var url = new URLSearchParams(location.search).get('theme');
-    var memorise = null;
-    try { memorise = localStorage.getItem('geogayssr.theme'); } catch (e) { /* stockage indisponible */ }
-    var choisi = window.THEMES.indexOf(url) >= 0 ? url
-      : (window.THEMES.indexOf(memorise) >= 0 ? memorise : 'sombre');
-    window.THEME_ACTIF = choisi;
-    window.appliquerFeuilleTheme(choisi);
-  })();
-</script>
 </head>
 <body>
 
@@ -67,10 +46,8 @@
 
     <div class="groupe">
       <p class="intitule" id="titre-zone">Zone</p>
-      <div class="choix">
-        <select id="choix-zone" aria-labelledby="titre-zone">
-          <option value="">Monde entier</option>
-        </select>
+      <div class="choix" id="choix-zones" role="group" aria-labelledby="titre-zone">
+        <label><input type="checkbox" name="zone" value="" checked> Monde entier</label>
       </div>
     </div>
 
@@ -89,14 +66,6 @@
       <div class="choix">
         <label><input type="radio" name="politique" value="une-chance" checked> Une seule chance</label>
         <label><input type="radio" name="politique" value="rattrapage"> Le pays revient plus tard</label>
-      </div>
-    </div>
-
-    <div class="groupe">
-      <p class="intitule">Thème</p>
-      <div class="choix">
-        <label><input type="radio" name="theme" value="sombre"> Sombre</label>
-        <label><input type="radio" name="theme" value="sorbet"> Sorbet</label>
       </div>
     </div>
 
@@ -150,12 +119,6 @@
        role="dialog" aria-modal="true" aria-labelledby="titre-parametres">
     <div class="panneau-boite">
       <h2 id="titre-parametres">Paramètres</h2>
-
-      <div class="groupe">
-        <p class="intitule">Thème</p>
-        <label><input type="radio" name="theme-jeu" value="sombre"> Sombre</label>
-        <label><input type="radio" name="theme-jeu" value="sorbet"> Sorbet</label>
-      </div>
 
       <div class="rangee">
         <button type="button" id="bouton-reprendre" class="bouton-principal">Reprendre</button>

@@ -25,10 +25,9 @@ développement.
 |---|---|
 | **Mode** | cliquer le pays · écrire son nom · deviner la forme · deviner la capitale · deviner le drapeau |
 | **Carte** | les 197 de l'ONU · tous les territoires (296) · territoires extrêmes (358) · hors ONU seulement (169) |
-| **Zone** | le monde entier, ou un continent spécifique|
+| **Zone** | le monde entier, ou un ou plusieurs continents cochés ensemble (ex. Europe + Amérique du Sud) |
 | **Nombre de pays** | une valeur libre, ou tous |
 | **En cas d'erreur** | une seule chance, ou le pays revient plus tard dans la pile |
-| **Thème** | sombre ou sorbet |
 
 
 ## Les fonctionnalités
@@ -195,7 +194,6 @@ icones/         Le globe de l'application, en 180, 192 et 512 px.
 css/
  base.css       Toute la mise en page, plus six constantes. Ne change jamais de thème.
  theme-sombre.css   Uniquement des variables de couleur (32).
- theme-sorbet.css   Idem, autres valeurs.
 js/
  carte.js       Rendu SVG, zoom/pan par viewBox, détection des clics. Ne sait rien du jeu.
  partie.js       Séquencement des questions, rattrapage, score. Ne sait rien de la carte.
@@ -233,7 +231,7 @@ build/
             en WebP sans perte et les réunit dans data/drapeaux.json. Exige cwebp.
  alias.mjs       Produit data/alias.json, et refuse d'écrire en cas de collision.
  generer-sw.cjs    Réécrit la liste des ressources et l'empreinte de version dans sw.js.
- verifier-partie.mjs  22 contrôles sur le moteur de jeu : score, rattrapage, bornes, filtres.
+ verifier-partie.mjs  36 contrôles sur le moteur de jeu : score, rattrapage, bornes, filtres.
  verifier-stockage.mjs 20 contrôles sur la progression : entrée et sortie de la liste d'erreurs,
             et reprise d'une progression enregistrée avant la séparation par mode.
  verifier-saisie.mjs  Vérifie que tout nom officiel et tout alias résolvent, sur les quatre
